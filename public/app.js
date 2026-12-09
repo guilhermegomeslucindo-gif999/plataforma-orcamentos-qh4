@@ -1177,7 +1177,17 @@
       start();
     }, function () { failView(new Error("Sem conexão com o servidor. Confira a internet e tente de novo."), boot); });
   }
+  /* Link com acesso automático: /m/slug?acesso=SENHA entra sem digitar a senha. */
+  var ACESSO = (function () { try { return new URLSearchParams(location.search).get("acesso") || ""; } catch (e) { return ""; } })();
+  function limparAcesso() { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
   function start() {
+    if (!TOKEN && ACESSO) {
+      var senha = ACESSO; ACESSO = ""; loading("Entrando…");
+      return api("POST", "login", { slug: SLUG, password: senha }).then(function (d) {
+        limparAcesso(); TOKEN = d.token; write(K.token, TOKEN); start();
+      }, function () { limparAcesso(); viewLogin("O link de acesso automático não funcionou. Digite a senha."); });
+    }
+    if (ACESSO) { ACESSO = ""; limparAcesso(); }
     if (!TOKEN) return viewLogin();
     loading("Conectando…");
     api("GET", "settings").then(function (d) { S = mergeSettings(d); if (!S.empresa.nome) S.empresa.nome = BRAND.nome; route(); }, function (e) {

@@ -52,3 +52,12 @@ cp .env.example .env    # preencha DATABASE_URL e ADMIN_PASSWORD
 npm install
 npm run dev             # http://localhost:3000/painel
 ```
+
+## Link com acesso automático (para apresentações)
+
+Acrescente `?acesso=SENHA` ao link e ele já entra sem pedir a senha:
+
+- Gerador de uma marmoraria: `https://plataforma-orcamentos-qh4.vercel.app/m/troya?acesso=SENHA_DA_EQUIPE`
+- Painel QH4: `https://plataforma-orcamentos-qh4.vercel.app/painel?acesso=SENHA_DO_PAINEL`
+
+Quem tiver esse link entra no sistema. Por isso, compartilhe só com a equipe. A senha some da barra de endereço logo depois de entrar. Se a senha for trocada, o link para de funcionar e volta a pedir a senha.

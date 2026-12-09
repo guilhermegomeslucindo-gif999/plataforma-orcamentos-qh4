@@ -628,5 +628,13 @@
   }
 
   topbarH();
-  route();
+  /* Link com acesso automático: /painel?acesso=SENHA entra sem digitar a senha. */
+  (function () {
+    var senha = ""; try { senha = new URLSearchParams(location.search).get("acesso") || ""; } catch (e) {}
+    if (!senha) return route();
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    if (TOKEN) return route();
+    api("POST", "login", { password: senha }).then(function (d) { TOKEN = d.token; try { localStorage.setItem(TK, TOKEN); } catch (er) {} route(); },
+      function () { route(); });
+  })();
 })();
